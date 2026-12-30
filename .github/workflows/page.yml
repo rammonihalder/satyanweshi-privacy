@@ -1,0 +1,14 @@
+# Publishes index.html to GitHub Pages
+name: page
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  page:
+    runs-on: ubuntu-22.04
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir site && cp index.html site/
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4
